@@ -69,6 +69,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mk.airbnb.kand .b{background:#fff;color:var(--acc);border:2px solid var(--acc);width:21px;height:21px;left:-11px;top:-11px;font-size:12px}
 .mk.station .b{position:absolute;top:8px;transform:translateX(-50%);background:#fff;color:#111;font-size:12px;font-weight:700;padding:1px 6px;border-radius:999px;border:1.5px solid #333;white-space:nowrap;cursor:pointer}
 .mk.station .d{left:-3px;top:-3px;width:6px;height:6px;background:#333;border:0;box-shadow:none}
+.mk.praeg .l{left:0;top:-9px;transform:translateX(-50%);font-style:italic;font-weight:700;color:#8a3b12;font-size:12.5px;letter-spacing:.01em}
+.leaflet-popup-close-button{width:36px!important;height:36px!important;font-size:26px!important;line-height:34px!important;top:2px!important;right:2px!important}
+.leaflet-popup-content{margin-right:34px}
 .area{font-size:13px;font-style:italic;font-weight:600;color:rgba(20,30,35,.75);white-space:nowrap;text-shadow:0 0 3px rgba(255,255,255,.9);pointer-events:none;letter-spacing:.02em}
 .leaflet-popup-content{font:14px/1.45 "Source Sans 3",-apple-system,Helvetica,Arial,sans-serif;color:#111;margin:11px 13px}
 .leaflet-popup-content b.t{font-size:15px;display:block;margin-bottom:2px}
@@ -98,6 +101,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <button class="chip" data-c="ort" aria-pressed="true"><i style="background:#111"></i>Orte</button>
     <button class="chip" data-c="natur" aria-pressed="true"><i style="background:#1e6b3a"></i>Berge und Natur</button>
     <button class="chip" data-c="wasser" aria-pressed="true"><i style="background:#0a8fa8"></i>Strände</button>
+    <button class="chip" data-c="praeg" aria-pressed="true"><i style="background:#8a3b12"></i>Kulturen</button>
     <button class="chip" data-c="kultur" aria-pressed="true"><i style="background:#b0186b;border-radius:2px;transform:rotate(45deg) scale(.85)"></i>Sehenswertes</button>
     <button class="chip" data-c="airbnb" aria-pressed="true"><i style="background:#d9481c"></i>Unterkunft</button>
     <button class="chip" data-c="station" aria-pressed="true"><i style="background:#fff;border:2px solid #333"></i>Messstationen</button>
@@ -206,6 +210,17 @@ const AB=[
   [9,'Auszeit am Strand',[-20.2819,57.3672],'Flic en Flac','4,88 (32)','21. bis 23.12., 2 Nächte, total CHF 169','https://www.airbnb.ch/rooms/1530547887669447469?check_in=2026-12-21&check_out=2026-12-23&adults=1','Im Zentrum von Flic en Flac, Strand und Restaurants zu Fuss.','ca. 260 m']
 ];
 const WEGE={"1": {"laden": {"n": "Sadouva Supermarket", "typ": "Épicerie", "p": [-20.2941986, 57.3648962], "fm": 712, "fmin": 9, "amin": 1, "akm": 800}, "super": {"n": "Jumbo Express", "p": [-20.2790914, 57.3684182], "fm": 1115, "fmin": 15, "amin": 2}, "resto": {"ort": "Flic en Flac", "anz": 12, "p": [-20.2850482, 57.3648835], "fm": 493, "fmin": 7, "amin": 1}, "gross": {"ort": "Flic en Flac", "anz": 12, "p": [-20.2850482, 57.3648835], "fm": 493, "fmin": 7, "amin": 1}}, "2": {"laden": {"n": "SIM'S BOUTIK", "typ": "Épicerie", "p": [-20.4328642, 57.354645], "fm": 5522, "fmin": 74, "amin": 6, "akm": 4957}, "super": {"n": "La Gaulette Supermarket - GSR", "p": [-20.4257204, 57.362471], "fm": 6815, "fmin": 91, "amin": 7}, "resto": {"ort": "La Gaulette", "anz": 6, "p": [-20.4272719, 57.3602346], "fm": 6486, "fmin": 86, "amin": 6}, "gross": {"ort": "La Gaulette", "anz": 6, "p": [-20.4272719, 57.3602346], "fm": 6486, "fmin": 86, "amin": 6}}, "3": {"laden": {"n": "SIM'S BOUTIK", "typ": "Épicerie", "p": [-20.4328642, 57.354645], "fm": 71, "fmin": 1, "amin": 0, "akm": 71}, "super": {"n": "La Gaulette Supermarket - GSR", "p": [-20.4257204, 57.362471], "fm": 1390, "fmin": 19, "amin": 3}, "resto": {"ort": "La Gaulette", "anz": 6, "p": [-20.4272719, 57.3602346], "fm": 1061, "fmin": 14, "amin": 2}, "gross": {"ort": "La Gaulette", "anz": 6, "p": [-20.4272719, 57.3602346], "fm": 1061, "fmin": 14, "amin": 2}}, "4": {"laden": {"n": "Bon Ami Store", "typ": "Épicerie", "p": [-20.4926614, 57.3789887], "fm": 502, "fmin": 7, "amin": 1, "akm": 530}, "super": {"n": "La Gaulette Supermarket - GSR", "p": [-20.4257204, 57.362471], "fm": 12230, "fmin": 163, "amin": 13}, "resto": {"ort": "La Gaulette", "anz": 6, "p": [-20.4272719, 57.3602346], "fm": 11901, "fmin": 159, "amin": 12}, "gross": {"ort": "La Gaulette", "anz": 6, "p": [-20.4272719, 57.3602346], "fm": 11901, "fmin": 159, "amin": 12}}, "5": {"laden": {"n": "SIM'S BOUTIK", "typ": "Épicerie", "p": [-20.4328642, 57.354645], "fm": 5726, "fmin": 76, "amin": 6, "akm": 5161}, "super": {"n": "La Gaulette Supermarket - GSR", "p": [-20.4257204, 57.362471], "fm": 7020, "fmin": 94, "amin": 7}, "resto": {"ort": "La Gaulette", "anz": 6, "p": [-20.4272719, 57.3602346], "fm": 6690, "fmin": 89, "amin": 6}, "gross": {"ort": "La Gaulette", "anz": 6, "p": [-20.4272719, 57.3602346], "fm": 6690, "fmin": 89, "amin": 6}}, "6": {"laden": {"n": "La Gaulette National Store", "typ": "Épicerie", "p": [-20.4288143, 57.3587853], "fm": 150, "fmin": 2, "amin": 0, "akm": 150}, "super": {"n": "La Gaulette Supermarket - GSR", "p": [-20.4257204, 57.362471], "fm": 708, "fmin": 9, "amin": 1}, "resto": {"ort": "La Gaulette", "anz": 6, "p": [-20.4272719, 57.3602346], "fm": 380, "fmin": 5, "amin": 1}, "gross": {"ort": "La Gaulette", "anz": 6, "p": [-20.4272719, 57.3602346], "fm": 380, "fmin": 5, "amin": 1}}, "7": {"laden": {"n": "VENTRICOSA SHOP", "typ": "Épicerie", "p": [-20.4271423, 57.3601408], "fm": 227, "fmin": 3, "amin": 1, "akm": 227}, "super": {"n": "La Gaulette Supermarket - GSR", "p": [-20.4257204, 57.362471], "fm": 550, "fmin": 7, "amin": 1}, "resto": {"ort": "La Gaulette", "anz": 6, "p": [-20.4272719, 57.3602346], "fm": 221, "fmin": 3, "amin": 1}, "gross": {"ort": "La Gaulette", "anz": 6, "p": [-20.4272719, 57.3602346], "fm": 221, "fmin": 3, "amin": 1}}, "8": {"laden": {"n": "SIM'S BOUTIK", "typ": "Épicerie", "p": [-20.4328642, 57.354645], "fm": 170, "fmin": 2, "amin": 1, "akm": 170}, "super": {"n": "La Gaulette Supermarket - GSR", "p": [-20.4257204, 57.362471], "fm": 1463, "fmin": 20, "amin": 3}, "resto": {"ort": "La Gaulette", "anz": 6, "p": [-20.4272719, 57.3602346], "fm": 1134, "fmin": 15, "amin": 2}, "gross": {"ort": "La Gaulette", "anz": 6, "p": [-20.4272719, 57.3602346], "fm": 1134, "fmin": 15, "amin": 2}}, "9": {"laden": {"n": "Jumbo Express", "typ": "Supermarkt", "p": [-20.2790914, 57.3684182], "fm": 603, "fmin": 8, "amin": 1, "akm": 603}, "super": {"n": "Jumbo Express", "p": [-20.2790914, 57.3684182], "fm": 603, "fmin": 8, "amin": 1}, "resto": {"ort": "Flic en Flac", "anz": 17, "p": [-20.2809842, 57.3686481], "fm": 382, "fmin": 5, "amin": 1}, "gross": {"ort": "Flic en Flac", "anz": 17, "p": [-20.2809842, 57.3686481], "fm": 382, "fmin": 5, "amin": 1}}};
+// Kulturelle Prägung der Gegenden, grobe Einordnung
+const PR=[
+  ['Kreolischer Südwesten',[-20.505,57.435],'Le Morne, La Gaulette, Chamarel, Case Noyale und Baie du Cap sind vor allem kreolisch geprägt. Der Le Morne steht als UNESCO-Welterbe für die entlaufenen Sklaven (Marrons). Hier ist der Séga zu Hause, Musik und Tanz der Kreolen.'],
+  ['Gemischte Westküste',[-20.33,57.432],'Tamarin und Rivière Noire: kreolische Fischerdörfer, dazu viele Franko-Mauritier, Zugezogene aus Europa und Südafrika sowie die Szene der Surfer und Kiter.'],
+  ['Hindu-Dörfer im Norden',[-20.06,57.6],'Triolet, Goodlands und Rivière du Rempart: Dörfer im Zuckerrohr mit vielen Hindu-Tempeln, darunter der grosse Maheswarnath-Tempel in Triolet. Zu Festen wie Diwali oder Maha Shivaratri sehr lebendig.'],
+  ['Indomauritischer Osten',[-20.215,57.665],'Flacq und die Dörfer im Osten: überwiegend indomauritisch, Hindus und Muslime. Grosser Markt in Centre de Flacq.'],
+  ['Port Louis multikulturell',[-20.178,57.545],'In der Hauptstadt liegen Chinatown mit chinesischen Läden und Pagoden, die Jummah-Moschee und das muslimisch geprägte Viertel Plaine Verte nah beieinander. Dazu tamilische Tempel und Kirchen.'],
+  ['Städtisches Hochland',[-20.29,57.47],'Rose Hill, Quatre Bornes, Vacoas und Curepipe: städtisch und gemischt. Curepipe und Floréal waren lange Wohnorte der franko-mauritischen Oberschicht, wegen des kühleren Klimas.'],
+  ['Hindu-Pilgerort',[-20.4,57.56],'Rund um den Kratersee Grand Bassin (Ganga Talao): wichtigster Pilgerort der Hindus. Zu Maha Shivaratri, meist im Februar oder März, pilgern Hunderttausende hierher.'],
+  ['Kreolischer Südosten',[-20.47,57.65],'Mahébourg und die Küste: alte Hafenstadt, gemischt kreolisch und indomauritisch, viele Fischer.']
+];
 const AREAS=[['Black River Gorges',[-20.395,57.455]],['Zentrales Plateau',[-20.345,57.545]]];
 const RC=[
   {max:150,c:[246,196,69],n:'trocken',t:'unter 150 mm pro Monat, rund 7 bis 10 Regentage. Westküste'},
@@ -300,7 +315,9 @@ const mapEl=document.getElementById('map');
 const B=[[S,W],[N,E]];
 const map=L.map(mapEl,{zoomControl:false,minZoom:9,maxZoom:15,zoomSnap:0.25,maxBounds:[[S-0.6,W-1.0],[N+0.6,E+1.0]]});
 L.control.zoom({position:'bottomright'}).addTo(map);
-L.Popup.prototype.options.autoPanPaddingTopLeft=L.point(innerWidth>=900?380:10,innerWidth<600?110:130);
+const hdrH=()=>Math.round(document.querySelector('header').getBoundingClientRect().bottom)+12;
+L.Popup.prototype.options.autoPanPaddingTopLeft=L.point(innerWidth>=900?380:10,hdrH());
+addEventListener('resize',()=>{L.Popup.prototype.options.autoPanPaddingTopLeft=L.point(innerWidth>=900?380:10,hdrH())});
 map.attributionControl.setPrefix(false);
 map.attributionControl.addAttribution('Landnutzung und Orte OpenStreetMap · Höhen SRTM (OpenTopoData) · Klima MMS');
 const fit=()=>map.fitBounds(B,{paddingTopLeft:[innerWidth>=900?380:8,innerWidth<600?100:96],paddingBottomRight:[8,8]});
@@ -349,7 +366,7 @@ const XG={markt:'Grösse',sport:'Einordnung',wandern:'Andrang (Schätzung)'};
 const XW={markt:'Wann',sport:'Angebot',wandern:'Tour'};
 const div=(cls,html)=>L.divIcon({className:'mk '+cls,html,iconSize:[0,0]});
 const groups={};
-for(const c of ['ort','natur','wasser','kultur','markt','sport','wandern','airbnb','station','flug']) groups[c]=L.layerGroup().addTo(map);
+for(const c of ['ort','natur','wasser','praeg','kultur','markt','sport','wandern','airbnb','station','flug']) groups[c]=L.layerGroup().addTo(map);
 
 for(const q of P){
   let icon;
@@ -402,6 +419,7 @@ for(const s of ST){
     <tr><td>Regentage (ab 1 mm)</td><td>${kom(s.rt[0])}</td><td>${kom(s.rt[1])}</td></tr></table>
     <a href="http://metservice.intnet.mu/pdfs/${s.id}.pdf" target="_blank" rel="noopener">Klimatabelle der Region (PDF)</a>`,{maxWidth:280}).addTo(groups.station);
 }
+for(const [n,p,t] of PR) L.marker(p,{icon:div('praeg',`<span class="l v2">${esc(n)}</span>`),title:n,keyboard:true,zIndexOffset:-50}).bindPopup(`<b class="t">${esc(n)}</b>${esc(t)}<div class="cli">Grobe Einordnung. Fast überall leben alle Gruppen nebeneinander.</div>`,{maxWidth:280}).addTo(groups.praeg);
 for(const [n,p] of AREAS) L.marker(p,{icon:L.divIcon({className:'area',html:esc(n),iconSize:[0,0]}),interactive:false,keyboard:false}).addTo(map);
 
 map.on('click',e=>{
@@ -428,7 +446,9 @@ function legend(){
     <li>Tippen auf einen Punkt der Insel zeigt Höhe und Schätzwerte.</li>
     <li>Strände: gefüllter Punkt heisst Lagune hinter dem Riff, gut zum Baden. Leerer Punkt heisst Wellen oder Strömung, Vorsicht. Haie sind in den Lagunen kein Thema.</li>
     <li>Violette Raute: Sehenswertes wie Museen, Parks, Rumbrennerei und Welterbe.</li>
+    <li>Braune Schrift in Schräglage: kulturelle Prägung einer Gegend, grobe Einordnung. Antippen zeigt mehr.</li>
     <li>M Märkte, S Wassersport, W Wandern. Das Popup sagt, wann und wie gross bzw. wie voll, und wie gut die Angaben belegt sind.</li></ul>
+    <h2>Bevölkerung und Kulturen</h2><p style="margin:0 0 6px">Rund zwei Drittel haben indische Wurzeln, etwa die Hälfte aller Menschen sind Hindus, knapp ein Fünftel Muslime. Gut ein Viertel sind Kreolen mit afrikanischen und madagassischen Wurzeln, meist katholisch. Dazu kleine sino- und franko-mauritische Gruppen. Fast alle sprechen Kreolisch (Morisien), Französisch ist im Alltag verbreitet, Englisch ist Amtssprache.</p>
     <h2>Unterkünfte: Meer, Einkauf und Restaurants</h2>
     <div class="scroll"><table><tr><th></th><th>Zum Meer</th><th>Laden zu Fuss</th><th>Supermarkt zu Fuss</th><th>Restaurants zu Fuss</th></tr>
     ${AB.map(([nr,,,,,,,,st])=>{const w=WEGE[nr];return `<tr><td><button data-ab="${nr}" aria-label="Unterkunft ${nr} zeigen">${nr>1?nr:'U'}</button></td><td>${st}</td><td>${fmin(w.laden.fmin)}</td><td>${fmin(w.super.fmin)}</td><td>${fmin(w.resto.fmin)}</td></tr>`}).join('')}</table></div>
@@ -449,7 +469,7 @@ function apply(){
   legend(); declutter();
 }
 // Beschriftungen entflechten: wichtigste zuerst, bei Überlappung Seite wechseln, sonst ausblenden
-const PRIO={flug:0,airbnb:1,ort:2,wasser:3,natur:4,kultur:5,sport:6,wandern:7,markt:8,station:9};
+const PRIO={flug:0,airbnb:1,praeg:2,ort:2,wasser:3,natur:4,kultur:5,sport:6,wandern:7,markt:8,station:9};
 function declutter(){
   const ms=[...mapEl.querySelectorAll('.leaflet-marker-pane .mk')];
   const items=[], boxes=[];
@@ -460,7 +480,7 @@ function declutter(){
     l.classList.remove('hid'); l.classList.toggle('left',!!l.dataset.left0);
     if(getComputedStyle(l).display==='none') continue;
     const c=[...m.classList].find(k=>k in PRIO), v=+((l.className.match(/v(\d)/)||[,3])[1]);
-    items.push({l,ic,p:v*10+PRIO[c]});
+    items.push({l,ic,p:v*10+PRIO[c],praeg:c==='praeg'});
   }
   items.sort((a,b)=>a.p-b.p);
   const placed=[], pad=2;
@@ -468,6 +488,7 @@ function declutter(){
   for(const it of items){
     const own=it.ic&&it.ic.getBoundingClientRect(); const bx=boxes.filter(q=>!own||q.left!==own.left||q.top!==own.top); const sv=boxes.splice(0,boxes.length,...bx);
     let r=it.l.getBoundingClientRect();
+    if(it.praeg){const lab=placed.some(q=>r.left<q.right+4&&r.right>q.left-4&&r.top<q.bottom+4&&r.bottom>q.top-4); if(lab) it.l.classList.add('hid'); else placed.push(r); continue}
     if(hit(r)){it.l.classList.toggle('left'); r=it.l.getBoundingClientRect();
       if(hit(r)){it.l.classList.toggle('left'); it.l.classList.add('hid'); boxes.splice(0,boxes.length,...sv); continue}}
     placed.push(r); boxes.splice(0,boxes.length,...sv);
