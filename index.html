@@ -192,6 +192,10 @@ const P=[
   {c:'kultur',n:'Tour Martello',v:3,p:[-20.3546,57.3618],t:'Kleiner Wehrturm aus dem 19. Jahrhundert bei La Preneuse, heute Museum.'},
   {c:'kultur',n:'Bois Chéri',v:3,p:[-20.4263,57.5259],t:'Teeplantage mit Museum und Degustation, Aussicht auf die Südküste.'},
   {c:'kultur',n:'La Vanille',v:3,p:[-20.5008,57.5641],t:'Tierpark im Süden mit Riesenschildkröten und Krokodilen.'},
+  {c:'kultur',n:'Tagesausflug Port Louis',v:2,left:1,p:[-20.1609,57.4975],t:'Start und Ziel: Parkhaus Caudan Waterfront. Rundgang rund 2,5 km zu Fuss (gestrichelte Linie, Luftlinie zwischen den Stationen): Aapravasi Ghat, Zentralmarkt, Jummah-Moschee, Chinatown, zurück über die Place d\'Armes. Früh losfahren und vor 9 Uhr in der Stadt sein, dann ist der Markt am lebendigsten. Mittag mit Strassenessen wie Dholl Puri oder Gâteaux piments. Optional Fort Adelaide (Citadelle) mit Blick über die Stadt, steil bergauf oder mit dem Taxi. Rückfahrt erst nach 18 Uhr, sonst Stau. Am 25.12. ist vieles geschlossen, am 24.12. sehr voll.'},
+  {c:'kultur',n:'Jummah-Moschee',v:3,p:[-20.1596,57.5050],t:'Grösste Moschee der Stadt aus dem 19. Jahrhundert, Teil des Rundgangs. Innenhof ausserhalb der Gebetszeiten offen, Schultern und Knie bedeckt, freitags über Mittag geschlossen.'},
+  {c:'kultur',n:'Chinatown',v:3,p:[-20.1589,57.5070],t:'Chinesisches Viertel mit Läden, kleinen Restaurants und Pagoden, Teil des Rundgangs.'},
+  {c:'kultur',n:'Fort Adelaide',v:3,p:[-20.1637,57.5103],t:'Festung (Citadelle) aus dem 19. Jahrhundert auf dem Hügel über der Stadt, schöner Blick auf Hafen und Berge.'},
   {c:'kultur',n:'Aapravasi Ghat',v:3,left:1,p:[-20.1586,57.5031],t:'UNESCO-Welterbe in Port Louis: Ankunftsort der Vertragsarbeiter aus Indien ab 1834. Nahe Caudan Waterfront und Zentralmarkt.'},
   {c:'kultur',n:'L\'Aventure du Sucre',v:3,p:[-20.0976,57.5741],t:'Zuckermuseum in einer alten Fabrik bei Pamplemousses, passt zum Botanischen Garten.'},
   {c:'kultur',n:'Château de Labourdonnais',v:3,p:[-20.0725,57.6178],t:'Kolonialhaus aus dem 19. Jahrhundert mit Garten, Obstplantage und Rumdegustation im Norden.'},
@@ -419,6 +423,8 @@ for(const s of ST){
     <tr><td>Regentage (ab 1 mm)</td><td>${kom(s.rt[0])}</td><td>${kom(s.rt[1])}</td></tr></table>
     <a href="http://metservice.intnet.mu/pdfs/${s.id}.pdf" target="_blank" rel="noopener">Klimatabelle der Region (PDF)</a>`,{maxWidth:280}).addTo(groups.station);
 }
+// Rundgang Port Louis (Luftlinie zwischen den Stationen)
+L.polyline([[-20.1609,57.4975],[-20.1586,57.5031],[-20.1604,57.5026],[-20.1596,57.5050],[-20.1589,57.5070],[-20.1622,57.5040],[-20.1609,57.4975]],{color:'#b0186b',weight:3,opacity:.85,dashArray:'6 6'}).bindTooltip('Rundgang Port Louis, rund 2,5 km zu Fuss',{sticky:true}).addTo(groups.kultur);
 for(const [n,p,t] of PR) L.marker(p,{icon:div('praeg',`<span class="l v2">${esc(n)}</span>`),title:n,keyboard:true,zIndexOffset:-50}).bindPopup(`<b class="t">${esc(n)}</b>${esc(t)}<div class="cli">Grobe Einordnung. Fast überall leben alle Gruppen nebeneinander.</div>`,{maxWidth:280}).addTo(groups.praeg);
 for(const [n,p] of AREAS) L.marker(p,{icon:L.divIcon({className:'area',html:esc(n),iconSize:[0,0]}),interactive:false,keyboard:false}).addTo(map);
 
