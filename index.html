@@ -45,6 +45,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mk .l.v2,.mk .l.v3,.mk.station .b,.mk.flug .b,.area{display:none}
 #map.z10 .mk .l.v2,#map.z11 .mk .l.v3,#map.z10 .mk.station .b,#map.z10 .mk.flug .b,#map.z10 .area{display:block}
 .mk .l.left{left:auto;right:9px}
+.mk .l.hid{visibility:hidden}
+#map.topo .mk.ort .l,#map.topo .area{display:none!important}
+@media(max-width:600px){.leaflet-control-attribution{font-size:10px;max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .mk.ort .d{background:#111}
 .mk.natur .d{width:0;height:0;border-radius:0;border:7px solid transparent;border-bottom:12px solid #1e6b3a;border-top:0;box-shadow:none;left:-7px;top:-8px;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
 .mk.wasser .d{background:#0a8fa8}
@@ -440,8 +443,37 @@ if(innerWidth<900) document.querySelector('#leg details').open=false;
 function apply(){
   ov.setUrl(render(mode));
   ov.setOpacity(detail?(mode==='land'?0:0.55):1);
-  legend();
+  mapEl.classList.toggle('topo',detail&&mode==='land');
+  const stOn=document.querySelector('.chip[data-c=station]').getAttribute('aria-pressed')==='true'&&mode!=='land';
+  stOn?groups.station.addTo(map):groups.station.remove();
+  legend(); declutter();
 }
+// Beschriftungen entflechten: wichtigste zuerst, bei Überlappung Seite wechseln, sonst ausblenden
+const PRIO={flug:0,airbnb:1,ort:2,wasser:3,natur:4,kultur:5,sport:6,wandern:7,markt:8,station:9};
+function declutter(){
+  const ms=[...mapEl.querySelectorAll('.leaflet-marker-pane .mk')];
+  const items=[], boxes=[];
+  for(const m of ms){
+    const ic=m.querySelector('.b,.d'); if(ic){const r=ic.getBoundingClientRect(); if(r.width) boxes.push(r)}
+    const l=m.querySelector('.l'); if(!l) continue;
+    if(l.dataset.left0===undefined) l.dataset.left0=l.classList.contains('left')?'1':'';
+    l.classList.remove('hid'); l.classList.toggle('left',!!l.dataset.left0);
+    if(getComputedStyle(l).display==='none') continue;
+    const c=[...m.classList].find(k=>k in PRIO), v=+((l.className.match(/v(\d)/)||[,3])[1]);
+    items.push({l,ic,p:v*10+PRIO[c]});
+  }
+  items.sort((a,b)=>a.p-b.p);
+  const placed=[], pad=2;
+  const hit=r=>placed.some(q=>r.left<q.right+pad&&r.right>q.left-pad&&r.top<q.bottom+pad&&r.bottom>q.top-pad)||boxes.some(q=>q!==null&&r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top);
+  for(const it of items){
+    const own=it.ic&&it.ic.getBoundingClientRect(); const bx=boxes.filter(q=>!own||q.left!==own.left||q.top!==own.top); const sv=boxes.splice(0,boxes.length,...bx);
+    let r=it.l.getBoundingClientRect();
+    if(hit(r)){it.l.classList.toggle('left'); r=it.l.getBoundingClientRect();
+      if(hit(r)){it.l.classList.toggle('left'); it.l.classList.add('hid'); boxes.splice(0,boxes.length,...sv); continue}}
+    placed.push(r); boxes.splice(0,boxes.length,...sv);
+  }
+}
+map.on('zoomend moveend',()=>requestAnimationFrame(declutter));
 for(const b of document.querySelectorAll('.seg button')) b.addEventListener('click',()=>{
   mode=b.dataset.m;
   for(const o of document.querySelectorAll('.seg button')) o.setAttribute('aria-pressed',o===b);
@@ -450,7 +482,9 @@ for(const b of document.querySelectorAll('.seg button')) b.addEventListener('cli
 for(const b of document.querySelectorAll('.chip[data-c]')) b.addEventListener('click',()=>{
   const on=b.getAttribute('aria-pressed')!=='true';
   b.setAttribute('aria-pressed',on);
+  if(b.dataset.c==='station') return apply();
   on?groups[b.dataset.c].addTo(map):groups[b.dataset.c].remove();
+  declutter();
 });
 const note=document.getElementById('note');
 let warned=false;
