@@ -86,7 +86,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <div class="top">
     <h1>Mauritius <span>21. bis 27. Dezember</span></h1>
     <div class="seg" role="group" aria-label="Ansicht">
-      <button data-m="land" aria-pressed="true">Landschaft</button>
+      <button data-m="land" aria-pressed="true">Karte</button>
       <button data-m="regen" aria-pressed="false">Regen</button>
       <button data-m="temp" aria-pressed="false">Temperatur</button>
     </div>
@@ -102,7 +102,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <button class="chip" data-c="sport" aria-pressed="true"><i style="background:#1f4fd1;border-radius:2px"></i>Wassersport</button>
     <button class="chip" data-c="wandern" aria-pressed="true"><i style="background:#6d3fa8;border-radius:2px"></i>Wandern</button>
     <button class="chip" data-c="flug" aria-pressed="true"><i style="background:#111;border-radius:2px"></i>Flughäfen</button>
-    <button class="chip" id="detail" aria-pressed="false"><i style="background:linear-gradient(135deg,#e8e2d0,#9cc3a0)"></i>Strassenkarte</button>
+    <button class="chip" id="detail" aria-pressed="true"><i style="background:linear-gradient(135deg,#e8e2d0,#9cc3a0)"></i>Topokarte</button>
   </div>
 </header>
 <div id="map" role="region" aria-label="Karte von Mauritius"></div>
@@ -416,6 +416,7 @@ function legend(){
   let h='';
   if(mode==='regen') h=`<h2>Regen Dezember und Januar</h2><div class="cl">${RC.map(k=>`${sw(k.c)}<span><b>${k.n}</b>${k.t}</span>`).join('')}</div><p style="margin:0 0 6px">Zahl bei den Messstationen: mittlerer Regen pro Monat (Dez und Jan gemittelt). Tippen zeigt die Messwerte.</p>`;
   else if(mode==='temp') h=`<h2>Temperatur Dezember und Januar</h2><div class="cl">${TC.map(k=>`${sw(k.c)}<span><b>${k.n}</b>${k.t}</span>`).join('')}</div>`;
+  else if(detail) h=`<h2>Karte</h2><p style="margin:0 0 6px">Grundkarte Esri World Topo mit Relief, Wald, Siedlungen und Strassen. Unter Regen und Temperatur liegt sie halb durchsichtig darunter. Ohne Internet oder im Claude-Link zeigt die Karte die eigene Landschaft aus OpenStreetMap.</p>`;
   else h=`<h2>Landschaft</h2><div class="cl">${LC.map(([n,c,t])=>`${sw(c)}<span><b>${n}</b>${t}</span>`).join('')}</div><p style="margin:0 0 6px">Flächen aus OpenStreetMap, nicht überall vollständig. Helle Flächen ohne Farbe sind nicht erfasst, meist Zuckerrohr, Brache oder Gärten.</p>`;
   h+=`<h2>So liest du die Karte</h2><ul>
     <li>Der Passat kommt aus Südost. Das Hochland in der Mitte und der Südosten sind nass, die Westküste um Flic en Flac, Tamarin und Le Morne liegt im Windschatten und ist am trockensten und sonnigsten.</li>
@@ -455,8 +456,9 @@ const note=document.getElementById('note');
 let warned=false;
 const dBtn=document.getElementById('detail');
 function setDetail(on){detail=on; dBtn.setAttribute('aria-pressed',on); on?tiles.addTo(map):tiles.remove(); apply()}
-tiles.on('tileerror',()=>{if(warned||!detail)return;warned=true;setDetail(false);note.textContent='Die Strassenkarte lädt hier nicht (kein Internet oder im Claude-Link gesperrt). Der Rest der Karte funktioniert ohne sie.';note.style.display='block';setTimeout(()=>note.style.display='none',7000)});
+tiles.on('tileerror',()=>{if(warned||!detail)return;warned=true;setDetail(false);note.textContent='Die Topokarte lädt hier nicht (kein Internet oder im Claude-Link gesperrt). Angezeigt wird die eigene Landschaftskarte.';note.style.display='block';setTimeout(()=>note.style.display='none',7000)});
 dBtn.addEventListener('click',()=>{warned=false;setDetail(!detail)});
+setDetail(true);
 addEventListener('resize',()=>map.invalidateSize());
 }
 }
