@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mauritius: Klima und Orte</title>
-<meta name="claude:search" content="Interaktive Karte von Mauritius mit vereinfachten Klimazonen für Ende Dezember: Landschaft (Siedlungen, Wald, Zuckerrohr), Regen und Temperatur, dazu Strände, Märkte, Wassersport, Wanderungen und Unterkünfte an der Westküste mit Wegen zu Laden und Restaurants.">
+<meta name="claude:search" content="Interaktive Karte von Mauritius mit vereinfachten Klimazonen für Ende Dezember: Landschaft (Siedlungen, Wald, Zuckerrohr), Regen und Temperatur, dazu Strände, Märkte, Wassersport und Wanderungen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -36,8 +36,6 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .sw{width:16px;height:16px;border-radius:4px;margin-top:2px;border:1px solid rgba(0,0,0,.15)}
 #leg ul{margin:4px 0 6px;padding-left:18px}
 #leg li{margin:2px 0}
-#leg .unt td span{display:block;font-size:12px;color:var(--muted)}
-.leaflet-popup-content a.nacht{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:40px;padding:0 12px;margin-top:6px;border-radius:8px;background:#b53a10;color:#fff;text-decoration:none;font-size:14px}
 #leg .src{font-size:13px;color:var(--muted);margin:6px 0 0}
 #note{position:fixed;right:10px;top:120px;z-index:25;max-width:280px;background:#111;color:#fff;font-size:14px;padding:9px 12px;border-radius:10px;display:none}
 /* Eigener Standort */
@@ -64,7 +62,6 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mk.markt .b{background:#a86400}.mk.sport .b{background:#1f4fd1}.mk.wandern .b{background:#6d3fa8}
 .mk.markt .l,.mk.sport .l,.mk.wandern .l{left:12px}.mk.markt .l.left,.mk.sport .l.left,.mk.wandern .l.left{left:auto;right:12px}
 .leaflet-popup-content .q{display:block;margin-top:4px}
-.mk.ziel .b{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:5px;background:#111;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff}
 .leaflet-popup-content .fn{font-size:12px;color:#4a5258}
 #leg table{border-collapse:collapse;font-size:13px;width:100%;margin:4px 0}
 #leg th,#leg td{text-align:left;padding:3px 6px 3px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -72,9 +69,6 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #leg td button{font:inherit;font-weight:700;border:0;border-radius:50%;width:26px;height:26px;background:var(--acc);color:#fff;cursor:pointer}
 .scroll{overflow-x:auto}
 .mk.flug .b{position:absolute;left:-17px;top:-10px;background:#111;color:#fff;font-size:11.5px;font-weight:700;padding:2px 5px;border-radius:4px;border:1.5px solid #fff;cursor:pointer}
-.mk.airbnb .b{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);cursor:pointer}
-.mk.airbnb.kand .b{background:#fff;color:var(--acc);border:2px solid var(--acc);width:21px;height:21px;left:-11px;top:-11px;font-size:12px}
-.mk.airbnb.kand .b.zz{font-size:10.5px;letter-spacing:-.03em}
 .mk.station .b{position:absolute;top:8px;transform:translateX(-50%);background:#fff;color:#111;font-size:12px;font-weight:700;padding:1px 6px;border-radius:999px;border:1.5px solid #333;white-space:nowrap;cursor:pointer}
 .mk.station .d{left:-3px;top:-3px;width:6px;height:6px;background:#333;border:0;box-shadow:none}
 .mk.praeg .l{left:0;top:-9px;transform:translateX(-50%);font-style:italic;font-weight:700;color:#8a3b12;font-size:12.5px;letter-spacing:.01em}
@@ -113,7 +107,6 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <button class="chip" data-c="wasser" aria-pressed="true"><i style="background:#0a8fa8"></i>Strände</button>
     <button class="chip" data-c="praeg" aria-pressed="true"><i style="background:#8a3b12"></i>Kulturen</button>
     <button class="chip" data-c="kultur" aria-pressed="true"><i style="background:#b0186b;border-radius:2px;transform:rotate(45deg) scale(.85)"></i>Sehenswertes</button>
-    <button class="chip" data-c="airbnb" aria-pressed="true"><i style="background:#d9481c"></i>Unterkunft</button>
     <button class="chip" data-c="station" aria-pressed="true"><i style="background:#fff;border:2px solid #333"></i>Messstationen</button>
     <button class="chip" data-c="markt" aria-pressed="true"><i style="background:#a86400;border-radius:2px"></i>Märkte</button>
     <button class="chip" data-c="sport" aria-pressed="true"><i style="background:#1f4fd1;border-radius:2px"></i>Wassersport</button>
@@ -153,7 +146,7 @@ const EST=[
 const P=[
   {c:'ort',n:'Port Louis',v:1,p:[-20.1625,57.5028],t:'Hauptstadt mit Zentralmarkt, Caudan Waterfront und Chinatown. Werktags viel Verkehr.'},
   {c:'ort',n:'Grand Baie',v:1,p:[-20.013,57.5846],t:'Touristisches Zentrum im Norden mit Bars, Restaurants und Ausflugsbooten zu den Nordinseln.'},
-  {c:'ort',n:'Flic en Flac',v:1,left:1,p:[-20.279,57.3691],t:'Deine Unterkunft. Langer Lagunenstrand, viele Restaurants und Läden, am Wochenende beliebt bei Einheimischen.'},
+  {c:'ort',n:'Flic en Flac',v:1,left:1,p:[-20.279,57.3691],t:'Langer Lagunenstrand, viele Restaurants und Läden, am Wochenende beliebt bei Einheimischen.'},
   {c:'ort',n:'Tamarin',v:2,left:1,p:[-20.3292,57.3777],t:'Bucht mit Wellen (Surfen), Salinen, Ausgangspunkt für Delfinausflüge.'},
   {c:'ort',n:'La Gaulette',v:2,left:1,p:[-20.4275,57.3599],t:'Dorf vor der Kite-Lagune von Le Morne, Sonnenuntergänge.'},
   {c:'ort',n:'Chamarel',v:2,left:1,p:[-20.4253,57.3913],t:'Bergdorf mit Siebenfarbiger Erde, Wasserfall und Rumbrennerei.'},
@@ -176,7 +169,7 @@ const P=[
   {c:'natur',n:'Gorges Viewpoint',v:3,p:[-20.4245,57.4297],t:'Aussichtspunkt über die Black River Gorges an der Strasse über die Plaine Champagne.'},
   {c:'natur',n:'Grand Bassin',v:3,p:[-20.4182,57.492],t:'Heiliger Kratersee der Hindus mit Tempeln und grosser Shiva-Statue.'},
   {c:'natur',n:'Trou aux Cerfs',v:3,p:[-20.3179,57.5115],t:'Erloschener Krater mitten in Curepipe, Rundweg am Rand.'},
-  {c:'wasser',n:'Strand Flic en Flac',v:3,left:1,p:[-20.2841,57.3669],b:1,t:'Langer Sandstrand mit Lagune, gut zum Baden und Schnorcheln. Ab der Unterkunft rund 5 Gehminuten.'},
+  {c:'wasser',n:'Strand Flic en Flac',v:3,left:1,p:[-20.2841,57.3669],b:1,t:'Langer Sandstrand mit Lagune, gut zum Baden und Schnorcheln.'},
   {c:'wasser',n:'Tamarin Bay',v:3,left:1,p:[-20.3268,57.3768],b:0,t:'Bucht ohne geschlossenes Riff mit Wellen und Flussmündung: gut zum Surfen, beim Baden auf Strömung achten.'},
   {c:'wasser',n:'La Preneuse',v:3,left:1,p:[-20.3537,57.3608],b:1,t:'Ruhiger Strand mit Lagune bei Black River.'},
   {c:'wasser',n:'Strand Le Morne',v:3,left:1,p:[-20.4557,57.3128],b:1,t:'Öffentlicher Strand mit grosser Lagune unter dem Le Morne, Kite-Zone am Südende.'},
@@ -211,46 +204,6 @@ const P=[
   {c:'kultur',n:'Château de Labourdonnais',v:3,p:[-20.0725,57.6178],t:'Kolonialhaus aus dem 19. Jahrhundert mit Garten, Obstplantage und Rumdegustation im Norden.'},
   {c:'flug',n:'MRU',full:'Flughafen Sir Seewoosagur Ramgoolam',p:[-20.4302,57.6836],t:'Internationaler Flughafen im Südosten, rund 45 bis 60 Min. Fahrt bis Flic en Flac (48 km).'}
 ];
-// Gebuchte Unterkunft
-const AB=[
-  [1, "Kazafibi Beachside Apartment", [-20.288, 57.3644], "Flic en Flac", "9,6 (40)", {"24": 65, "25": 65}, "kazafibi-b4", "Apartment im 2. Stock mit seitlichem Meerblick und Balkon, sehr nah am Strand.", "ca. 120 m", "Westen"],
-  [2, "Villa Osumare, Beachfront B&B", [-20.2738, 57.3723], "Flic en Flac Nord", "8,0 (336)", {"24": 144, "25": 161}, "villa-osumare", "Gästehaus. Zimmer mit Meerblick.", "ca. 160 m", "Westen"],
-  [3, "A’s Beach Apartment", [-20.2848, 57.365], "Flic en Flac", "7,8 (42)", {"24": 120}, "s-beach-apartment", "Apartment mit Terrasse und Garten, laut Booking 50 m zum Strand.", "ca. 130 m", "Westen"],
-  [4, "A8 Signature Residence", [-20.2826, 57.3673], "Flic en Flac", "8,7 (26)", {"24": 132}, "beautiful-appartement-with-large-pool-near-the-beach", "Apartment mit grossem Pool.", "ca. 300 m", "Westen"],
-  [5, "Aanari Hotel & Spa", [-20.279, 57.3679], "Flic en Flac Zentrum", "7,4 (623)", {"25": 129}, "aanari-spa", "Hotel mitten im Ort.", "ca. 180 m", "Westen"],
-  [6, "Sweet Beach Bungalow", [-20.3289, 57.3768], "Tamarin, am öffentlichen Strand", "7,5 (18)", {"24": 74, "25": 74}, "sweet-beach-bungalow", "Bungalow an der Bucht. Zimmer mit Meerblick.", "ca. 180 m", "Westen"],
-  [7, "Oceanfront Le Morne Brabant View", [-20.4189, 57.3639], "La Gaulette", "8,8 (73)", {"24": 84}, "oceanfront-le-morne-brabant-view", "Apartment am Wasser, laut Name mit Blick auf den Le Morne.", "ca. 10 m", "Westen"],
-  [8, "Azure Beach Boutique Hotel", [-20.0144, 57.5839], "Grand Baie Zentrum", "8,1 (1243)", {"24": 116}, "royal-sunset-grande-baie", "Gegenüber der Bucht, mitten im Zentrum. Meerblick beim freien Zimmer nicht angegeben.", "ca. 30 m", "Norden"],
-  [9, "Beachfront Penthouse", [-20.0101, 57.5831], "Grand Baie", "7,3 (59)", {"24": 121}, "beachfront-penthouse-with-panoramic-ocean-view", "Apartment direkt am Strand, Balkon mit Meerblick.", "ca. 20 m", "Norden"],
-  [10, "Bella Vista", [-20.0153, 57.581], "Grand Baie", "7,3 (166)", {"24": 85, "25": 95}, "bella-vista-mauritius", "Pension mit Bar. Am 24. Zimmer mit Balkon und Meerblick, am 25. ohne.", "ca. 20 m", "Norden"],
-  [11, "Le Pôle", [-20.0166, 57.5835], "Grand Baie Zentrum", "8,0 (469)", {"24": 57, "25": 94}, "le-pole", "Günstig und zentral.", "ca. 210 m", "Norden"],
-  [12, "Panda Express Guesthouse", [-20.0164, 57.5769], "Grand Baie", "7,5 (70)", {"24": 109, "25": 63}, "grand-baie-northview-residence", "Pension, laut Booking 50 m zum Strand.", "ca. 60 m", "Norden"],
-  [13, "Sous le Badamier", [-20.0095, 57.5668], "Pointe aux Canonniers", "8,8 (400)", {"24": 117, "25": 117}, "sous-le-badamier-grande-baie", "Ruhiges Boutique-Hotel mit Pool, Frühstück inbegriffen.", "ca. 60 m", "Norden"],
-  [14, "Maison du Nord", [-20.0086, 57.5662], "Pointe aux Canonniers", "9,4 (1453)", {"24": 106}, "maison-du-nord", "Beste Bewertung bei sehr vielen Gästen.", "ca. 160 m", "Norden"],
-  [15, "Wanna Studio Apartments", [-20.007, 57.5602], "Pointe aux Canonniers", "8,6 (72)", {"24": 70, "25": 81}, "wannastudio-appartement", "Studios, etwas weiter vom Strand.", "ca. 390 m", "Norden"],
-  [16, "Bleu de Toi", [-19.9971, 57.5872], "Pereybère", "8,7 (241)", {"24": 108, "25": 108}, "bleu-de-toi-boutique-guesthouse", "Gästehaus mit Pool, Garten und Bar, nur Erwachsene. 5 Min. zum Strand Pereybère.", "ca. 120 m", "Norden"],
-  [17, "Sea La Vie", [-19.9928, 57.593], "Pereybère", "9,2 (5)", {"25": 61}, "sea-la-vie-at-pereybere", "Apartment mit Balkon, erst wenige Bewertungen.", "ca. 170 m", "Norden"],
-  [18, "Easy Stay Residence", [-20.0356, 57.5449], "Trou aux Biches, am Strand", "8,8 (882)", {"24": 116, "25": 116}, "easy-stay-residence", "Beim öffentlichen Strand. Am 24. mit Meerblick ab CHF 157.", "ca. 60 m", "Norden"],
-  [19, "Villa Khoro", [-20.0474, 57.5271], "Pointe aux Piments", "9,7 (7)", {"25": 125}, "serenity-peace-fulfilment-all-at-one-place", "Ruhig an der Küstenstrasse. Zimmer mit Meerblick.", "ca. 30 m", "Norden"],
-  [20, "La Koquillishe", [-20.2386, 57.7895], "Trou d’Eau Douce", "8,9 (733)", {"24": 24, "25": 34}, "la-koquillishe", "Sehr günstig und sehr gut bewertet. Mit Meerblick ab CHF 109.", "ca. 100 m", "Osten"],
-  [21, "Colibri Beach Villas", [-20.2378, 57.7936], "Trou d’Eau Douce", "8,3 (329)", {"24": 96, "25": 137}, "colibri-beach-villas-trou-d-eau-douce", "Am 24. Zimmer mit Meerblick.", "ca. 40 m", "Osten"],
-  [22, "Sunset View Suite", [-20.2367, 57.7916], "Trou d’Eau Douce", "8,9 (24)", {"24": 93, "25": 93}, "sunset-view-suite-trou-deau-douce", "Suite im Dorf, laut Booking 250 m zum Strand.", "ca. 260 m", "Osten"],
-  [23, "Sun Tropical Paradise", [-20.1963, 57.7746], "Belle Mare", "8,1 (33)", {"24": 44}, "sun-tropical-paradise", "Günstig, laut Booking 250 m zum langen Strand.", "ca. 280 m", "Osten"],
-  [24, "The Starlight", [-20.2892, 57.7786], "Deux Frères", "9,0 (229)", {"25": 63}, "the-starlight", "An der Ostküste bei Grande Rivière Sud-Est.", "ca. 110 m", "Osten"],
-  [25, "Canari Waterfront Villas", [-20.1036, 57.7236], "Roches Noires", "9,3 (290)", {"24": 208, "25": 125}, "canari-waterfront-villas", "Zimmer mit Meerblick.", "ca. 40 m", "Osten"],
-  [26, "Holiblue Beachfront Apartment", [-20.4424, 57.7154], "Blue Bay", "7,8 (228)", {"26": 97}, "holiblue", "Direkt am Wasser. Zimmer mit Meerblick.", "ca. 20 m", "Südosten, Flughafen"],
-  [27, "Talamba Blue", [-20.4419, 57.7152], "Blue Bay / Pointe d’Esny", "8,2 (1243)", {"25": 135}, "here-paradise-grand-port", "Zimmer mit Meerblick.", "ca. 70 m", "Südosten, Flughafen"],
-  [28, "Explora Prestige", [-20.4418, 57.7123], "Blue Bay", "7,4 (881)", {"25": 81}, "explora-vacation", "Pension nahe der Lagune.", "ca. 100 m", "Südosten, Flughafen"],
-  [29, "Blue Legend", [-20.4042, 57.7076], "Mahébourg", "9,0 (27)", {"25": 83, "26": 83}, "blue-legend-tourist-residence", "Im Städtchen am Wasser. Zimmer mit Meerblick.", "ca. 20 m", "Südosten, Flughafen"],
-  [30, "Appartement moderne face à la mer", [-20.4024, 57.6995], "Mahébourg", "8,9 (20)", {"26": 102}, "appartement-moderne-face-a-la-mer", "Apartment gegenüber dem Meer. Zimmer mit Meerblick.", "ca. 40 m", "Südosten, Flughafen"],
-  [31, "CHILLpill Guest House", [-20.4125, 57.7107], "Mahébourg", "8,4 (1643)", {"25": 100, "26": 100}, "chillpill-bed-amp-breakfasts", "Sehr viele Bewertungen, nah am Wasser.", "ca. 40 m", "Südosten, Flughafen"],
-  [32, "Auberge Le Saladier", [-20.4105, 57.7075], "Mahébourg", "8,1 (185)", {"25": 32, "26": 32}, "auberge-le-saladier", "Einfach und günstig.", "ca. 140 m", "Südosten, Flughafen"],
-  [33, "Tyvabro Guesthouse", [-20.4076, 57.7058], "Mahébourg", "8,2 (463)", {"25": 29, "26": 29}, "tyvabro-guesthouse", "Einfach und günstig, Zimmer mit Bergblick möglich.", "ca. 150 m", "Südosten, Flughafen"],
-  [34, "Royal Residency", [-20.425, 57.6596], "Plaine Magnien, beim Flughafen", "8,8 (452)", {"26": 39}, "vg-royal-residency", "Kein Meer, dafür ideal für den Abflug am 27.", "im Inland", "Südosten, Flughafen"]
-];
-const NACHT={24:["Do 24. auf Fr 25.","2026-12-24","2026-12-25"],25:["Fr 25. auf Sa 26.","2026-12-25","2026-12-26"],26:["Sa 26. auf So 27.","2026-12-26","2026-12-27"]};
-const bkUrl=(s,k)=>`https://www.booking.com/hotel/mu/${s}.de.html?checkin=${NACHT[k][1]}&checkout=${NACHT[k][2]}&group_adults=1&no_rooms=1&selected_currency=CHF`;
-const WEGE={"1": {"laden": {"n": "Wolmar Supermarket", "typ": "Épicerie", "p": [-20.2937, 57.36408], "fm": 823, "fmin": 10}, "super": {"n": "Jumbo Express", "p": [-20.27909, 57.36842], "fm": 1388, "fmin": 17}, "resto": {"ort": "Flic en Flac", "anz": 7, "p": [-20.2878, 57.36347], "fm": 128, "fmin": 2}}, "2": {"laden": {"n": "Épicerie", "typ": "Épicerie", "p": [-20.27585, 57.37737], "fm": 745, "fmin": 9}, "super": {"n": "Jumbo Express", "p": [-20.27909, 57.36842], "fm": 927, "fmin": 12}, "resto": {"ort": "Flic en Flac", "anz": 17, "p": [-20.27544, 57.37094], "fm": 301, "fmin": 4}}, "3": {"laden": {"n": "Jumbo Express", "typ": "Supermarkt", "p": [-20.27909, 57.36842], "fm": 947, "fmin": 12}, "super": {"n": "Jumbo Express", "p": [-20.27909, 57.36842], "fm": 947, "fmin": 12}, "resto": {"ort": "Flic en Flac", "anz": 12, "p": [-20.28505, 57.36488], "fm": 33, "fmin": 1}}, "4": {"laden": {"n": "Jumbo Express", "typ": "Supermarkt", "p": [-20.27909, 57.36842], "fm": 527, "fmin": 7}, "super": {"n": "Jumbo Express", "p": [-20.27909, 57.36842], "fm": 527, "fmin": 7}, "resto": {"ort": "Flic en Flac", "anz": 13, "p": [-20.28304, 57.36517], "fm": 293, "fmin": 4}}, "5": {"laden": {"n": "Jumbo Express", "typ": "Supermarkt", "p": [-20.27909, 57.36842], "fm": 76, "fmin": 1}, "super": {"n": "Jumbo Express", "p": [-20.27909, 57.36842], "fm": 76, "fmin": 1}, "resto": {"ort": "Flic en Flac", "anz": 25, "p": [-20.27913, 57.36786], "fm": 13, "fmin": 1}}, "6": {"laden": {"n": "Tamarin Store", "typ": "Épicerie", "p": [-20.32905, 57.37766], "fm": 111, "fmin": 1}, "super": {"n": "Mantra", "p": [-20.34503, 57.36434], "fm": 2869, "fmin": 36}, "resto": {"ort": "La Preneuse", "anz": 7, "p": [-20.34407, 57.36479], "fm": 2721, "fmin": 34}}, "7": {"laden": {"n": "La Gaulette Supermarket - GSR", "typ": "Supermarkt", "p": [-20.42572, 57.36247], "fm": 1002, "fmin": 13}, "super": {"n": "La Gaulette Supermarket - GSR", "p": [-20.42572, 57.36247], "fm": 1002, "fmin": 13}, "resto": {"ort": "La Gaulette", "anz": 5, "p": [-20.42367, 57.36305], "fm": 698, "fmin": 9}}, "8": {"laden": {"n": "Super U", "typ": "Supermarkt", "p": [-20.01204, 57.58737], "fm": 578, "fmin": 7}, "super": {"n": "Super U", "p": [-20.01204, 57.58737], "fm": 578, "fmin": 7}, "resto": {"ort": "Grand Baie", "anz": 25, "p": [-20.01424, 57.58377], "fm": 22, "fmin": 1}}, "9": {"laden": {"n": "Super U", "typ": "Supermarkt", "p": [-20.01204, 57.58737], "fm": 642, "fmin": 8}, "super": {"n": "Super U", "p": [-20.01204, 57.58737], "fm": 642, "fmin": 8}, "resto": {"ort": "Grand Baie", "anz": 13, "p": [-20.00986, 57.58317], "fm": 31, "fmin": 1}}, "10": {"laden": {"n": "Intermart", "typ": "Supermarkt", "p": [-20.02105, 57.57876], "fm": 879, "fmin": 11}, "super": {"n": "Intermart", "p": [-20.02105, 57.57876], "fm": 879, "fmin": 11}, "resto": {"ort": "Grand Baie", "anz": 10, "p": [-20.0151, 57.5811], "fm": 32, "fmin": 1}}, "11": {"laden": {"n": "La Vie Claire", "typ": "Supermarkt", "p": [-20.01327, 57.58853], "fm": 832, "fmin": 10}, "super": {"n": "La Vie Claire", "p": [-20.01327, 57.58853], "fm": 832, "fmin": 10}, "resto": {"ort": "Grand Baie", "anz": 20, "p": [-20.0154, 57.58377], "fm": 175, "fmin": 2}}, "12": {"laden": {"n": "Épicerie", "typ": "Épicerie", "p": [-20.01525, 57.57267], "fm": 602, "fmin": 8}, "super": {"n": "Intermart", "p": [-20.02105, 57.57876], "fm": 709, "fmin": 9}, "resto": {"ort": "Grand Baie", "anz": 8, "p": [-20.01553, 57.58049], "fm": 496, "fmin": 6}}, "13": {"laden": {"n": "Lennard's Store", "typ": "Supermarkt", "p": [-20.01466, 57.56753], "fm": 746, "fmin": 9}, "super": {"n": "Lennard's Store", "p": [-20.01466, 57.56753], "fm": 746, "fmin": 9}, "resto": {"ort": "Grand Baie", "anz": 5, "p": [-20.01467, 57.56824], "fm": 767, "fmin": 10}}, "14": {"laden": {"n": "Lennard's Store", "typ": "Supermarkt", "p": [-20.01466, 57.56753], "fm": 894, "fmin": 11}, "super": {"n": "Lennard's Store", "p": [-20.01466, 57.56753], "fm": 894, "fmin": 11}, "resto": {"ort": "Grand Baie", "anz": 5, "p": [-20.01467, 57.56824], "fm": 919, "fmin": 11}}, "15": {"laden": {"n": "Épicerie", "typ": "Épicerie", "p": [-20.00704, 57.55821], "fm": 271, "fmin": 3}, "super": {"n": "Lennard's Store", "p": [-20.01466, 57.56753], "fm": 1478, "fmin": 18}, "resto": {"ort": "Grand Baie", "anz": 5, "p": [-20.01467, 57.56824], "fm": 1544, "fmin": 19}}, "16": {"laden": {"n": "Stephen conv shop", "typ": "Épicerie", "p": [-19.99253, 57.59276], "fm": 999, "fmin": 12}, "super": {"n": "Winner's", "p": [-19.99183, 57.59249], "fm": 1044, "fmin": 13}, "resto": {"ort": "Grand Baie", "anz": 9, "p": [-19.9953, 57.59051], "fm": 518, "fmin": 6}}, "17": {"laden": {"n": "Stephen conv shop", "typ": "Épicerie", "p": [-19.99253, 57.59276], "fm": 54, "fmin": 1}, "super": {"n": "Winner's", "p": [-19.99183, 57.59249], "fm": 159, "fmin": 2}, "resto": {"ort": "Grand Baie", "anz": 10, "p": [-19.99253, 57.59255], "fm": 76, "fmin": 1}}, "18": {"laden": {"n": "7/10 Supermarket", "typ": "Épicerie", "p": [-20.036, 57.54594], "fm": 154, "fmin": 2}, "super": {"n": "Winners", "p": [-20.05618, 57.55299], "fm": 3154, "fmin": 39}, "resto": {"ort": "Trou aux Biches", "anz": 12, "p": [-20.03614, 57.54553], "fm": 117, "fmin": 1}}, "19": {"laden": {"n": "Max Shop", "typ": "Épicerie", "p": [-20.04716, 57.52929], "fm": 290, "fmin": 4}, "super": {"n": "Winners", "p": [-20.05618, 57.55299], "fm": 3713, "fmin": 46}, "resto": {"ort": "Trou aux Biches", "anz": 5, "p": [-20.04161, 57.54058], "fm": 1994, "fmin": 25}}, "20": {"laden": {"n": "Save Mart", "typ": "Supermarkt", "p": [-20.23883, 57.78851], "fm": 144, "fmin": 2}, "super": {"n": "Save Mart", "p": [-20.23883, 57.78851], "fm": 144, "fmin": 2}, "resto": {"ort": "Trou d'Eau Douce", "anz": 5, "p": [-20.23878, 57.78969], "fm": 39, "fmin": 1}}, "21": {"laden": {"n": "H. Ballagobin & Sons ltd", "typ": "Épicerie", "p": [-20.23735, 57.79362], "fm": 67, "fmin": 1}, "super": {"n": "Save Mart", "p": [-20.23883, 57.78851], "fm": 700, "fmin": 9}, "resto": {"ort": "Trou d'Eau Douce", "anz": 5, "p": [-20.23878, 57.78969], "fm": 543, "fmin": 7}}, "22": {"laden": {"n": "H. Ballagobin & Sons ltd", "typ": "Épicerie", "p": [-20.23735, 57.79362], "fm": 286, "fmin": 4}, "super": {"n": "Save Mart", "p": [-20.23883, 57.78851], "fm": 522, "fmin": 7}, "resto": {"ort": "Trou d'Eau Douce", "anz": 5, "p": [-20.23878, 57.78969], "fm": 398, "fmin": 5}}, "23": {"laden": {"n": "Poonam Supermarket", "typ": "Supermarkt", "p": [-20.19694, 57.77539], "fm": 144, "fmin": 2}, "super": {"n": "Poonam Supermarket", "p": [-20.19694, 57.77539], "fm": 144, "fmin": 2}, "resto": {"ort": "Belle Mare", "anz": 5, "p": [-20.19632, 57.77497], "fm": 52, "fmin": 1}}, "24": {"laden": {"n": "Bahadoor Store", "typ": "Épicerie", "p": [-20.29213, 57.78684], "fm": 1183, "fmin": 15}, "super": {"n": "Savers", "p": [-20.2564, 57.75208], "fm": 5929, "fmin": 74}, "resto": {"ort": "Trou d'Eau Douce", "anz": 5, "p": [-20.23878, 57.78969], "fm": 7406, "fmin": 93}}, "25": {"laden": {"n": "O Marché Gourmet", "typ": "Supermarkt", "p": [-20.09434, 57.70814], "fm": 2485, "fmin": 31}, "super": {"n": "O Marché Gourmet", "p": [-20.09434, 57.70814], "fm": 2485, "fmin": 31}, "resto": {"ort": "Poste de Flacq", "anz": 6, "p": [-20.16664, 57.76621], "fm": 10727, "fmin": 134}}, "26": {"laden": {"n": "Blue Bay Superette", "typ": "Épicerie", "p": [-20.44269, 57.71744], "fm": 278, "fmin": 3}, "super": {"n": "King Saver", "p": [-20.42308, 57.70289], "fm": 3252, "fmin": 41}, "resto": {"ort": "Mahébourg", "anz": 6, "p": [-20.41353, 57.70881], "fm": 4245, "fmin": 53}}, "27": {"laden": {"n": "Blue Bay Superette", "typ": "Épicerie", "p": [-20.44269, 57.71744], "fm": 322, "fmin": 4}, "super": {"n": "King Saver", "p": [-20.42308, 57.70289], "fm": 3177, "fmin": 40}, "resto": {"ort": "Mahébourg", "anz": 6, "p": [-20.41353, 57.70881], "fm": 4170, "fmin": 52}}, "28": {"laden": {"n": "Blue Bay Superette", "typ": "Épicerie", "p": [-20.44269, 57.71744], "fm": 703, "fmin": 9}, "super": {"n": "King Saver", "p": [-20.42308, 57.70289], "fm": 2981, "fmin": 37}, "resto": {"ort": "Mahébourg", "anz": 6, "p": [-20.41353, 57.70881], "fm": 4096, "fmin": 51}}, "29": {"laden": {"n": "Chez Robert Young", "typ": "Épicerie", "p": [-20.40621, 57.70766], "fm": 294, "fmin": 4}, "super": {"n": "GSR", "p": [-20.40975, 57.70938], "fm": 840, "fmin": 10}, "resto": {"ort": "Mahébourg", "anz": 10, "p": [-20.40573, 57.70822], "fm": 241, "fmin": 3}}, "30": {"laden": {"n": "Point Frais", "typ": "Épicerie", "p": [-20.40099, 57.69697], "fm": 400, "fmin": 5}, "super": {"n": "Kong", "p": [-20.41096, 57.70612], "fm": 1521, "fmin": 19}, "resto": {"ort": "Mahébourg", "anz": 11, "p": [-20.40722, 57.70716], "fm": 1242, "fmin": 16}}, "31": {"laden": {"n": "Loyeung Store", "typ": "Supermarkt", "p": [-20.40983, 57.70941], "fm": 422, "fmin": 5}, "super": {"n": "Loyeung Store", "p": [-20.40983, 57.70941], "fm": 422, "fmin": 5}, "resto": {"ort": "Mahébourg", "anz": 8, "p": [-20.41199, 57.7103], "fm": 92, "fmin": 1}}, "32": {"laden": {"n": "Kong", "typ": "Supermarkt", "p": [-20.41096, 57.70612], "fm": 197, "fmin": 2}, "super": {"n": "Kong", "p": [-20.41096, 57.70612], "fm": 197, "fmin": 2}, "resto": {"ort": "Mahébourg", "anz": 13, "p": [-20.40954, 57.70741], "fm": 138, "fmin": 2}}, "33": {"laden": {"n": "Dream Price Supermarket", "typ": "Épicerie", "p": [-20.408, 57.70612], "fm": 75, "fmin": 1}, "super": {"n": "Kong", "p": [-20.41096, 57.70612], "fm": 487, "fmin": 6}, "resto": {"ort": "Mahébourg", "anz": 11, "p": [-20.40722, 57.70716], "fm": 194, "fmin": 2}}, "34": {"laden": {"n": "Ideal Cold Storage", "typ": "Épicerie", "p": [-20.43147, 57.65849], "fm": 941, "fmin": 12}, "super": {"n": "Winners", "p": [-20.43114, 57.66588], "fm": 1221, "fmin": 15}, "resto": {"ort": "Plaine Magnien", "anz": 10, "p": [-20.43167, 57.66156], "fm": 993, "fmin": 12}}};
 // Kulturelle Prägung der Gegenden, grobe Einordnung
 const PR=[
   ['Kreolischer Südwesten',[-20.505,57.435],'Le Morne, La Gaulette, Chamarel, Case Noyale und Baie du Cap sind vor allem kreolisch geprägt. Der Le Morne steht als UNESCO-Welterbe für die entlaufenen Sklaven (Marrons). Hier ist der Séga zu Hause, Musik und Tanz der Kreolen.'],
@@ -386,7 +339,7 @@ const X=[
   {c:'markt',n:'Markt Goodlands',v:3,p:[-20.0412,57.6542],w:'Dienstag und Freitag (Reiseführer).',g:'Mittel, lokal.',b:'Schwach: nur Reiseführer.'},
   {c:'sport',n:'Kite-Lagune Le Morne',v:3,left:1,p:[-20.4644,57.318],w:'Wingfoil und Kite: Born To Kite semi-privat 2 h 80 Euro, 6 h 235 Euro. Paradise Kitesurfing privat 2 h 170 Euro, verschiebt bei Flaute gratis.',g:'Bester Spot der Insel. Ende Dezember nur rund jeder zweite Tag mit genug Wind.',b:'Gut: Preislisten der Schulen.'},
   {c:'sport',n:'Tamarin: Surfen, E-Foil, Kajak',v:3,left:1,p:[-20.3268,57.3768],w:'E-Foil bei OceanFly 60 Min. Rs 9000. Kajak auf dem Tamarin-Fluss 1,5 h ca. 54 USD.',g:'Surfbucht mit Wellen, am Nachmittag Wind.',b:'Mittel: Programm-Recherche und Buchungsportal.'},
-  {c:'sport',n:'Tauchen Flic en Flac',v:3,left:1,p:[-20.2760,57.3640],w:'Tauchschulen am Strand, bekannte Plätze wie «Cathedral».',g:'Nah an der Unterkunft.',b:'Schwach: keine Preise geprüft.'},
+  {c:'sport',n:'Tauchen Flic en Flac',v:3,left:1,p:[-20.2760,57.3640],w:'Tauchschulen am Strand, bekannte Plätze wie «Cathedral».',g:'Tauchgänge direkt ab dem Strand.',b:'Schwach: keine Preise geprüft.'},
   {c:'sport',n:'Canyoning Chamarel',v:3,p:[-20.4431,57.386],w:'Vertical World: Chamarel Falls oder 500 Pieds, je 130 Euro. Vorher fragen, ob an Feiertagen geführt wird.',g:'Sportlich, nach Regen abgesagt.',b:'Mittel: Programm-Recherche.'},
   {c:'sport',n:'Wingfoil Bel Ombre',v:3,p:[-20.5028,57.4009],w:'KiteGlobing: Duo 2 h 115 Euro p. P., Miete 1 Tag 120 Euro.',g:'Alternative zu Le Morne an der Südküste.',b:'Gut: Preisliste der Schule.'},
   {c:'sport',n:'Schnorcheln Blue Bay',v:3,p:[-20.4451,57.71],w:'Zone 3 frei vom Strand, Boot zu den Zonen 1 und 2 rund Rs 1000.',g:'Bester Gratis-Schnorchelplatz, ab Flic en Flac rund 1 h 15.',b:'Mittel: Schnorchelführer, Stand 2023.'},
@@ -410,7 +363,7 @@ const XG={markt:'Grösse',sport:'Einordnung',wandern:'Andrang (Schätzung)'};
 const XW={markt:'Wann',sport:'Angebot',wandern:'Tour'};
 const div=(cls,html)=>L.divIcon({className:'mk '+cls,html,iconSize:[0,0]});
 const groups={};
-for(const c of ['ort','natur','wasser','praeg','kultur','markt','sport','wandern','airbnb','station','flug']) groups[c]=L.layerGroup().addTo(map);
+for(const c of ['ort','natur','wasser','praeg','kultur','markt','sport','wandern','station','flug']) groups[c]=L.layerGroup().addTo(map);
 
 for(const q of P){
   let icon;
@@ -425,32 +378,7 @@ for(const q of X){
   const [im,ln]=media(q.n);
   L.marker(q.p,{icon,title:q.n,keyboard:true,zIndexOffset:200}).bindPopup(`<b class="t">${esc(q.n)}</b>${im}<span class="q"><b>${XW[q.c]}:</b> ${esc(q.w)}</span><span class="q"><b>${XG[q.c]}:</b> ${esc(q.g)}</span><span class="q"><b>Angaben belegt:</b> ${esc(q.b)}</span>${ln}`,{maxWidth:290}).addTo(groups[q.c]);
 }
-const fmin=m=>m<60?`${m} Min.`:`${Math.floor(m/60)} h ${m%60} Min.`;
 const dist=m=>m<1000?`${Math.round(m/10)*10} m`:`${kom((m/1000).toFixed(1))} km`;
-function wegeHtml(nr){
-  const {laden:Ld,super:U,resto:R}=WEGE[nr], same=Ld.n===U.n&&Ld.p[0]===U.p[0], z=t=>`${dist(t.fm)}${t.fmin<=60?', zu Fuss ca. '+fmin(t.fmin):''}`;
-  let h=`<div class="cli"><b>Einkaufen und Essen</b> (auf der Karte ${same?'L':'L, S'} und R)<br>`;
-  h+=`${same?'Nächster Supermarkt':'Nächster Laden'}: ${esc(Ld.n)}, ${z(Ld)}`;
-  if(!same) h+=`<br>Supermarkt: ${esc(U.n)}, ${z(U)}`;
-  h+=`<br>Mehrere Restaurants: ${esc(R.ort)}, ${z(R)}`;
-  return h+'<br><span class="fn">Aus der Luftlinie geschätzt, Orte aus OpenStreetMap.</span></div>';
-}
-const tgt=L.layerGroup().addTo(map), abMk={};
-for(const [nr,n,p,lage,bew,preis,slug,txt,meer] of AB){
-  const nachte=Object.entries(preis).map(([k,v])=>`<a class="nacht" href="${esc(bkUrl(slug,k))}" target="_blank" rel="noopener"><span>${NACHT[k][0]}</span><b>ab CHF ${v}</b></a>`).join('');
-  const m=L.marker(p,{icon:div('airbnb kand',`<span class="b${nr>9?' zz':''}">${nr}</span>`),title:n,zIndexOffset:400}).bindPopup(
-    `<b class="t">${esc(n)}</b>${esc(lage)} · ${esc(bew)}<br>${esc(txt)} Meer: ${esc(meer)}.${nachte}${wegeHtml(nr)}`,{maxWidth:300}).addTo(groups.airbnb);
-  m.on('popupopen',()=>{
-    tgt.clearLayers(); const w=WEGE[nr]; if(!w) return;
-    const z=[[w.laden,'L'],[w.super,'S'],[w.resto,'R']].filter(([t,k],i,a)=>!(k==='S'&&t.n===w.laden.n&&t.p[0]===w.laden.p[0]));
-    for(const [t,k] of z){
-      L.polyline([p,t.p],{color:'#111',weight:1.5,dashArray:'4 5',interactive:false}).addTo(tgt);
-      L.marker(t.p,{icon:div('ziel',`<span class="b">${k}</span>`),interactive:false,keyboard:false}).addTo(tgt);
-    }
-  });
-  m.on('popupclose',()=>tgt.clearLayers());
-  abMk[nr]=m;
-}
 for(const s of ST){
   const avg=Math.round((s.r[0]+s.r[1])/2);
   L.marker(s.p,{icon:div('station',`<span class="d"></span><span class="b">${avg} mm</span>`),title:'Messstation '+s.n,zIndexOffset:-100}).bindPopup(
@@ -495,13 +423,8 @@ function legend(){
     <li>Braune Schrift in Schräglage: kulturelle Prägung einer Gegend, grobe Einordnung. Antippen zeigt mehr.</li>
     <li>M Märkte, S Wassersport, W Wandern. Das Popup sagt, wann und wie gross bzw. wie voll, und wie gut die Angaben belegt sind.</li></ul>
     <h2>Bevölkerung und Kulturen</h2><p style="margin:0 0 6px">Rund zwei Drittel haben indische Wurzeln, etwa die Hälfte aller Menschen sind Hindus, knapp ein Fünftel Muslime. Gut ein Viertel sind Kreolen mit afrikanischen und madagassischen Wurzeln, meist katholisch. Dazu kleine sino- und franko-mauritische Gruppen. Fast alle sprechen Kreolisch (Morisien), Französisch ist im Alltag verbreitet, Englisch ist Amtssprache.</p>
-    <h2>Freie Unterkünfte 24. bis 27. Dezember</h2>
-    <div class="scroll"><table class="unt"><tr><th></th><th>Unterkunft</th><th>24.</th><th>25.</th><th>26.</th></tr>
-    ${AB.map(([nr,n,,lage,,pr,,,meer,reg],i)=>`${!i||AB[i-1][9]!==reg?`<tr><th colspan="5">${reg}</th></tr>`:''}<tr><td><button data-ab="${nr}" aria-label="Unterkunft ${nr} zeigen">${nr}</button></td><td>${esc(n)}<span>${esc(lage)}, ${meer==='im Inland'?meer:esc(meer)+' zum Meer'}</span></td>${[24,25,26].map(k=>`<td>${pr[k]||'-'}</td>`).join('')}</tr>`).join('')}</table></div>
-    <p class="src">Preis in CHF für eine Nacht und eine Person, Booking, Stand 24.12. vormittags. Der Tag ist der Anreisetag. Ein Strich heisst: nichts frei gefunden oder für diese Nacht nicht geprüft.</p>
     <p class="src">Die Zonen sind eine grobe Schätzung aus 5 Regionalstationen der MMS (Mittel 1971 bis 2000), weiteren Schätzwerten, Höhe und Windseite. Keine gemessene Klimakarte.</p>`;
   legin.innerHTML=h;
-  for(const bt of legin.querySelectorAll('button[data-ab]')) bt.addEventListener('click',()=>{const m=abMk[bt.dataset.ab]; if(!map.hasLayer(groups.airbnb)) document.querySelector('.chip[data-c=airbnb]').click(); map.setView(m.getLatLng(),Math.max(map.getZoom(),11.5),{animate:false}); m.openPopup(); if(innerWidth<900) document.querySelector('#leg details').open=false});
 }
 legend();
 if(innerWidth<900) document.querySelector('#leg details').open=false;
@@ -515,7 +438,7 @@ function apply(){
   legend(); declutter();
 }
 // Beschriftungen entflechten: wichtigste zuerst, bei Überlappung Seite wechseln, sonst ausblenden
-const PRIO={flug:0,airbnb:1,praeg:2,ort:2,wasser:3,natur:4,kultur:5,sport:6,wandern:7,markt:8,station:9};
+const PRIO={flug:0,praeg:2,ort:2,wasser:3,natur:4,kultur:5,sport:6,wandern:7,markt:8,station:9};
 function declutter(){
   const ms=[...mapEl.querySelectorAll('.leaflet-marker-pane .mk')];
   const items=[], boxes=[];
